@@ -1,26 +1,8 @@
 <template>
-  <footer id="footer" :class="store.footerBlur ? 'blur' : null">
+  <footer id="footer" :class="store.footerBlur && store.playerState && store.playerLrcShow ? 'blur' : null">
     <Transition name="fade" mode="out-in">
-      <div v-if="!store.playerState || !store.playerLrcShow" class="power">
-        <span>
-          <span :class="startYear < fullYear ? 'c-hidden' : 'hidden'">Copyright&nbsp;</span>
-          &copy;
-          <span v-if="startYear < fullYear"
-            class="site-start">
-            {{ startYear }}
-            -
-          </span>
-          {{ fullYear }}
-          <a :href="siteUrl">{{ siteAuthor }}</a>
-        </span>
-        <!-- 站点备案 -->
-        <span v-if="siteIcp">
-          &amp;
-          <a href="https://beian.miit.gov.cn" target="_blank">
-            {{ siteIcp }}
-          </a>
-        </span>
-      </div>
+      <!-- 版权信息已去掉，底栏仅在播放时显示歌词 -->
+      <div v-if="!store.playerState || !store.playerLrcShow" class="power" />
       <div v-else class="lrc">
         <Transition name="fade" mode="out-in">
           <div class="lrc-all" :key="store.getPlayerLrc">
