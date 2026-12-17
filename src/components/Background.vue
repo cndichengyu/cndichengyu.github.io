@@ -51,12 +51,8 @@ const changeBg = (type) => {
 
 // 图片加载完成
 const imgLoadComplete = () => {
-  imgTimeout.value = setTimeout(
-    () => {
-      store.setImgLoadStatus(true);
-    },
-    Math.floor(Math.random() * (600 - 300 + 1)) + 300,
-  );
+  // 不再额外等待，壁纸加载好就直接淡入
+  store.setImgLoadStatus(true);
 };
 
 // 图片动画完成
