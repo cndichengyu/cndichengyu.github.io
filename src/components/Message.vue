@@ -4,9 +4,8 @@
     <!-- Logo -->
     <div class="logo">
       <img class="logo-img" :src="siteLogo" alt="logo" />
-      <div :class="{ name: true, 'text-hidden': true, long: siteUrl[0].length >= 6 }">
-        <span class="bg">{{ siteUrl[0] }}</span>
-        <span class="sm">.{{ siteUrl[1] }}</span>
+      <div :class="{ name: true, 'text-hidden': true, long: siteName.length >= 6 }">
+        <span class="bg">{{ siteName }}</span>
       </div>
     </div>
     <!-- 简介 -->
@@ -30,6 +29,8 @@
 </template>
 
 <script setup>
+// 主页大标题显示的名字
+const siteName = import.meta.env.VITE_SITE_AUTHOR;
 import { Icon } from "@vicons/utils";
 import { QuoteLeft, QuoteRight } from "@vicons/fa";
 import { Error } from "@icon-park/vue-next";
@@ -108,6 +109,9 @@ watch(
       .bg {
         font-size: 5rem;
       }
+      &.long .bg {
+        font-size: 3.8rem;
+      }
 
       .sm {
         margin-left: 6px;
@@ -125,6 +129,9 @@ watch(
         height: 128px;
         .bg {
           font-size: 4.5rem;
+        }
+        &.long .bg {
+          font-size: 3.6rem;
         }
       }
     }

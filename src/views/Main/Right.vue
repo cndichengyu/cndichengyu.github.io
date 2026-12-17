@@ -2,8 +2,7 @@
   <div :class="store.mobileOpenState ? 'right' : 'right hidden'">
     <!-- 移动端 Logo -->
     <div class="logo text-hidden" @click="store.mobileFuncState = !store.mobileFuncState">
-      <span class="bg">{{ siteUrl[0] }}</span>
-      <span class="sm">.{{ siteUrl[1] }}</span>
+      <span class="bg">{{ siteName }}</span>
     </div>
     <!-- 功能区 -->
     <Func />
@@ -13,6 +12,8 @@
 </template>
 
 <script setup>
+// 主页大标题显示的名字
+const siteName = import.meta.env.VITE_SITE_AUTHOR;
 import { mainStore } from "@/store";
 import Func from "@/views/Func/index.vue";
 import Link from "@/components/Links.vue";
