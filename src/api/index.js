@@ -71,9 +71,34 @@ export const getWeather = async (key, city) => {
   return await res.json();
 };
 
-// 获取教书先生天气 API
-// https://api.oioweb.cn/doc/weather/GetWeather
+// 免费开源天气：BigDataCloud（IP 定位，免 Key）+ Open-Meteo（天气，免 Key）
+const WMO_TEXT = {
+  0: "晴", 1: "晴", 2: "多云", 3: "阴", 45: "雾", 48: "雾",
+  51: "小毛毛雨", 53: "毛毛雨", 55: "大毛毛雨", 56: "冻毛毛雨", 57: "冻毛毛雨",
+  61: "小雨", 63: "中雨", 65: "大雨", 66: "冻雨", 67: "冻雨",
+  71: "小雪", 73: "中雪", 75: "大雪", 77: "雪粒",
+  80: "阵雨", 81: "阵雨", 82: "强阵雨", 85: "阵雪", 86: "强阵雪",
+  95: "雷阵雨", 96: "雷阵雨伴冰雹", 99: "雷阵雨伴冰雹",
+};
+const WIND_DIR = ["北", "东北", "东", "东南", "南", "西南", "西", "西北"];
+// 风速 (m/s) 转蒲福风级
+const BEAUFORT = [0.3, 1.6, 3.4, 5.5, 8.0, 10.8, 13.9, 17.2, 20.8, 24.5, 28.5, 32.7];
+
 export const getOtherWeather = async () => {
-  const res = await fetch("https://api.oioweb.cn/api/weather/GetWeather");
-  return await res.json();
+  const loc = await fetch(
+    "https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=zh",
+  ).then((res) => res.json());
+  const weather = await fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}` +
+      "&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms",
+  ).then((res) => res.json());
+  const cur = weather.current;
+  const level = BEAUFORT.findIndex((v) => cur.wind_speed_10m < v);
+  return {
+    city: loc.city || loc.locality || loc.principalSubdivision || "未知地区",
+    weather: WMO_TEXT[cur.weather_code] ?? "未知",
+    temperature: Math.round(cur.temperature_2m),
+    winddirection: WIND_DIR[Math.round(cur.wind_direction_10m / 45) % 8],
+    windpower: level === -1 ? 12 : level,
+  };
 };

@@ -5,7 +5,7 @@ export const mainStore = defineStore("main", {
     return {
       imgLoadStatus: false, // 壁纸加载状态
       innerWidth: null, // 当前窗口宽度
-      coverType: "0", // 壁纸种类
+      coverType: "3", // 壁纸种类（默认随机动漫）
       siteStartShow: false, // 建站日期显示
       musicClick: false, // 音乐链接是否跳转
       musicIsOk: false, // 音乐是否加载完成
@@ -76,7 +76,7 @@ export const mainStore = defineStore("main", {
     },
   },
   persist: {
-    key: "data",
+    key: "home-data", // 改名以让旧的本地设置失效、使用新默认值
     storage: window.localStorage,
     paths: [
       "coverType",
