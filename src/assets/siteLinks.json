@@ -1,0 +1,22 @@
+[
+  {
+    "icon": "LaptopCode",
+    "name": "GitHub",
+    "link": "https://github.com/cndichengyu"
+  },
+  {
+    "icon": "Book",
+    "name": "我的仓库",
+    "link": "https://github.com/cndichengyu?tab=repositories"
+  },
+  {
+    "icon": "Fire",
+    "name": "我的 Star",
+    "link": "https://github.com/cndichengyu?tab=stars"
+  },
+  {
+    "icon": "Compass",
+    "name": "主页源码",
+    "link": "https://github.com/cndichengyu/cndichengyu.github.io"
+  }
+]
