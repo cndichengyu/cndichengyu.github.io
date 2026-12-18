@@ -25,16 +25,17 @@ export default ({ mode }) =>
         workbox: {
           skipWaiting: true,
           clientsClaim: true,
+          navigateFallbackAllowlist: [/^\/(?:index\.html)?$/],
           runtimeCaching: [
             {
-              urlPattern: /(.*?)\.(js|css|woff2|woff|ttf)/, // js / css 静态资源缓存
+              urlPattern: /^https:\/\/cndichengyu\.github\.io\/(?:assets|font)\/.*\.(?:js|css|woff2|woff|ttf)$/i, // 仅缓存主页自身的静态资源
               handler: "CacheFirst",
               options: {
                 cacheName: "js-css-cache",
               },
             },
             {
-              urlPattern: /(.*?)\.(png|jpe?g|svg|gif|bmp|psd|tiff|tga|eps)/, // 图片缓存
+              urlPattern: /^https:\/\/cndichengyu\.github\.io\/(?:assets|images)\/.*\.(?:png|jpe?g|svg|gif|bmp|webp)$/i, // 仅缓存主页自身的图片
               handler: "CacheFirst",
               options: {
                 cacheName: "image-cache",
